@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crossbeats Elite | Hybrid ANC Wireless Headphones</title>
+<meta name="description" content="Crossbeats Elite Hybrid ANC wireless headphones: immersive spatial audio, up to 60H playback, 40ms low latency gaming mode, foldable comfort, and Bluetooth 6.0 dual pairing.">
+<style>
+  :root {
+    --bg: #0b0f1a;
+    --bg-2: #111827;
+    --card: rgba(255,255,255,0.04);
+    --line: rgba(232,180,160,0.22);
+    --text: #f5f5f7;
+    --muted: #b7bccb;
+    --accent: #e8b4a0;
+    --accent-2: #f3d2c4;
+    --radius: 20px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: radial-gradient(1200px 600px at 80% -10%, #1b2440 0%, var(--bg) 60%) fixed, var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { display: block; max-width: 100%; height: auto; }
+
+  /* Top navigation */
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    backdrop-filter: blur(12px);
+    background: rgba(11,15,26,0.7);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-inner {
+    max-width: 1200px; margin: 0 auto; padding: 14px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .brand { font-weight: 700; letter-spacing: 0.3px; color: var(--accent-2); text-decoration: none; }
+  .nav-links { display: flex; gap: 18px; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none; font-size: 14px;
+    transition: color .25s ease;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  @media (max-width: 640px) { .nav-links { display: none; } }
+
+  /* Layout */
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+  /* USP hero (image only, no text) */
+  .usp-hero { padding: 40px 0 20px; }
+  .usp-hero img {
+    width: 100%; border-radius: var(--radius);
+    border: 1px solid var(--line);
+    box-shadow: 0 30px 80px rgba(0,0,0,0.45);
+  }
+
+  /* Feature sections */
+  .section {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 56px;
+    align-items: center;
+    padding: 80px 0;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .section.reverse .media { order: 2; }
+  .section.reverse .copy { order: 1; }
+
+  .media {
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--card);
+    border: 1px solid var(--line);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.4);
+  }
+  .media img { width: 100%; height: auto; object-fit: cover; transition: transform .6s ease; }
+  .media:hover img { transform: scale(1.02); }
+
+  .step {
+    display: inline-block;
+    font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 14px;
+  }
+  .copy h2 {
+    font-size: clamp(26px, 3vw, 36px);
+    line-height: 1.2; font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .subline {
+    font-size: 17px; color: var(--accent-2); margin-bottom: 18px;
+  }
+  .copy p.body { color: var(--muted); font-size: 16px; margin-bottom: 20px; }
+  .copy ul { list-style: none; display: grid; gap: 10px; margin-bottom: 8px; }
+  .copy li {
+    position: relative; padding-left: 26px; color: var(--text); font-size: 15px;
+  }
+  .copy li::before {
+    content: ""; position: absolute; left: 0; top: 10px;
+    width: 10px; height: 2px; background: var(--accent);
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .chip {
+    font-size: 13px; padding: 6px 12px; border-radius: 999px;
+    border: 1px solid var(--line); color: var(--accent-2);
+    background: rgba(232,180,160,0.06);
+  }
+
+  /* Reveal animation */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* Footer */
+  footer {
+    text-align: center; color: var(--muted); font-size: 13px;
+    padding: 40px 24px 60px; border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .section, .section.reverse { grid-template-columns: 1fr; gap: 28px; padding: 56px 0; }
+    .section.reverse .media, .section.reverse .copy { order: initial; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { transition: none; opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top">Crossbeats Elite</a>
+    <nav class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#battery">Battery</a>
+      <a href="#gaming">Gaming</a>
+      <a href="#connectivity">Connectivity</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="container">
+
+  <!-- USP tiles (image only) -->
+  <section class="usp-hero reveal" aria-label="Key features">
+    <img src="usptile.png" alt="Crossbeats Elite key features: Hybrid ANC, Spatial Audio, 40mm Hyper Bass, Up to 60H, 40ms Low Latency, Foldable and Comfy, In-Ear Detection, IPX5 Water Resistant, Bluetooth 6.0">
+  </section>
+
+  <div id="features"></div>
+
+  <!-- 1. Intro hero -->
+  <section class="section reveal">
+    <div class="media">
+      <img src="image1.webp" alt="Crossbeats Elite worn by a smiling woman, with the headphones shown in the product banner" loading="lazy">
+    </div>
+    <div class="copy">
+      <span class="step">01 · Introduction</span>
+      <h2>Next-Generation Wireless Headphones</h2>
+      <p class="subline">Immersive Sound. All Day Comfort. Zero Limits.</p>
+      <p class="body">Built for marathon days, crystal-clear calls, and immersive sound. Crossbeats Elite combines Hybrid ANC, spatial audio, and all-day comfort in one headphone.</p>
+      <p class="body">Tune out distractions, stay connected, and enjoy long listening sessions without interruption.</p>
+    </div>
+  </section>
+
+  <!-- 2. Hybrid ANC -->
+  <section class="section reverse reveal">
+    <div class="media">
+      <img src="image2.png" alt="Hybrid ANC banner with a woman wearing Crossbeats Elite headphones" loading="lazy">
+    </div>
+    <div class="copy">
+      <span class="step">02 · Noise Control</span>
+      <h2>Hybrid ANC</h2>
+      <p class="subline">Silence the Noise. Feel the Music.</p>
+      <p class="body">Hybrid active noise cancellation reduces the hum of commutes, cafés, and offices, so you hear more of what you're listening to. Pair it with immersive sound for a focused, distraction-free listen.</p>
+      <div class="chips"><span class="chip">Hybrid ANC</span><span class="chip">Immersive Sound</span><span class="chip">Up to 60H Playtime</span></div>
+    </div>
+  </section>
+
+  <!-- 3. Spatial Audio -->
+  <section class="section reveal">
+    <div class="media">
+      <img src="image3.webp" alt="Man wearing Crossbeats Elite with spatial audio sound rings around him" loading="lazy">
+    </div>
+    <div class="copy">
+      <span class="step">03 · Sound</span>
+      <h2>Spatial Audio That Surrounds You</h2>
+      <p class="body">Spatial audio with head tracking places sound around you in three dimensions, creating the feel of a live room for music, films, and games.</p>
+      <ul>
+        <li>Head tracking for a stable, immersive sound field</li>
+        <li>Three-dimensional soundstage for music, movies, and gaming</li>
+        <li>Natural left, right, above, and behind positioning</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 4. Battery -->
+  <section class="section reverse reveal" id="battery">
+    <div class="media">
+      <img src="image4.png" alt="Up to 60 hours playback time with 650mAh battery and Type-C fast charging" loading="lazy">
+    </div>
+    <div class="copy">
+      <span class="step">04 · Battery</span>
+      <h2>Up to 60 Hours of Playback</h2>
+      <p class="subline">Days of listening, with less charging.</p>
+      <p class="body">The 650mAh battery delivers up to 60 hours of playtime, so you can skip the daily charge. When you do need power, Type-C fast charging gets you back in action quickly.</p>
+      <div class="chips"><span class="chip">650mAh Battery</span><span class="chip">Up to 60H Playtime</span><span class="chip">Type-C Fast Charging</span></div>
+    </div>
+  </section>
+
+  <!-- 5. Gaming / Latency -->
+  <section class="section reveal" id="gaming">
+    <div class="media">
+      <img src="image5.png" alt="40 millisecond low latency and lag-free gaming mode" loading="lazy">
+    </div>
+    <div class="copy">
+      <span class="step">05 · Gaming</span>
+      <h2>Zero Audio Lag. Hear Every Move.</h2>
+      <p class="subline">40ms latency and lag-free Gaming Mode.</p>
+      <p class="body">Low latency keeps audio in sync with on-screen action, so footsteps and cues arrive as they happen. Gaming Mode is built for competitive play and fast-paced titles.</p>
+      <div class="chips"><span class="chip">40ms</span><span class="chip">Gaming Mode</span><span class="chip">Lag-Free</span></div>
+    </div>
+  </section>
+
+  <!-- 6. 40mm Driver -->
+  <section class="section reverse reveal">
+    <div class="media">
+      <img src="image6.png" alt="40mm hyper bass driver exploded view of Crossbeats Elite" loading="lazy">
+    </div>
+    <div class="copy">
+      <span class="step">06 · Audio Engineering</span>
+      <h2>40mm Hyper Bass Driver</h2>
+      <p class="body">Precision-engineered 40mm dynamic drivers move more air at low frequencies, delivering deep, powerful bass with clear mids and highs.</p>
+    </div>
+  </section>
+
+  <!-- 7. Foldable & Comfort -->
+  <section class="section reveal">
+    <div class="media">
+      <img src="image7.webp" alt="Woman folding Crossbeats Elite headphones into a bag" loading="lazy">
+    </div>
+    <div class="copy">
+      <span class="step">07 · Design & Comfort</span>
+      <h2>Foldable & Super Comfortable</h2>
+      <p class="subline">Light enough for all-day wear, compact enough for any bag.</p>
+      <p class="body">The foldable design folds flat for easy carrying. Soft cushions keep you comfortable through long listening sessions, and zinc alloy hinges provide everyday durability.</p>
+      <div class="chips"><span class="chip">Foldable Design</span><span class="chip">Soft Cushions</span><span class="chip">Zinc Alloy Hinges</span></div>
+    </div>
+  </section>
+
+  <!-- 8. In-ear detection -->
+  <section class="section reverse reveal">
+    <div class="media">
+      <img src="image8.webp" alt="Man wearing Crossbeats Elite with smart sensor and in-ear detection callouts" loading="lazy">
+    </div>
+    <div class="copy">
+      <span class="step">08 · Smart Features</span>
+      <h2>Smart Sensors That Know When You're Wearing Them</h2>
+      <p class="body">Built-in sensors detect when the headphones are on your head. Music pauses when you take them off and resumes when you put them back on, and the headphones save battery when not in use.</p>
+      <div class="chips"><span class="chip">Auto Play/Pause</span><span class="chip">Optical Sensor</span><span class="chip">Battery Saver</span><span class="chip">Hands-Free</span></div>
+    </div>
+  </section>
+
+  <!-- 9. IPX5 -->
+  <section class="section reveal">
+    <div class="media">
+      <img src="image9.webp" alt="Woman wearing Crossbeats Elite at the gym, IPX5 water resistant" loading="lazy">
+    </div>
+    <div class="copy">
+      <span class="step">09 · Durability</span>
+      <h2>Water Resistant IPX5</h2>
+      <p class="body">IPX5 protection resists water jets from any direction, so Crossbeats Elite handles sweat, light rain, and splashes at the gym, outdoors, or on your commute.</p>
+    </div>
+  </section>
+
+  <!-- 10. Bluetooth & dual pairing -->
+  <section class="section reverse reveal" id="connectivity">
+    <div class="media">
+      <img src="image10.webp" alt="Two people using Crossbeats Elite, one with a phone and one with a laptop" loading="lazy">
+    </div>
+    <div class="copy">
+      <span class="step">10 · Connectivity</span>
+      <h2>Why Bluetooth 6.0 & Dual Pairing Are Better</h2>
+      <ul>
+        <li>Faster, more stable pairing</li>
+        <li>Power-efficient connection</li>
+        <li>Connect a phone and laptop at the same time</li>
+        <li>Instant audio switching for calls</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 11. One headphone, two devices -->
+  <section class="section reveal">
+    <div class="media">
+      <img src="image11.webp" alt="Man using Crossbeats Elite with a phone and a laptop" loading="lazy">
+    </div>
+    <div class="copy">
+      <span class="step">11 · Multitasking</span>
+      <h2>One Headphone. Two Devices.</h2>
+      <p class="subline">Stay connected, stay productive.</p>
+      <p class="body">Take calls on your phone, then switch to your laptop for work or meetings without re-pairing. Crossbeats Elite keeps you connected across both devices.</p>
+      <div class="chips"><span class="chip">Phone · Take calls</span><span class="chip">Laptop · Work & meetings</span></div>
+    </div>
+  </section>
+
+  <!-- 12. Cross-platform -->
+  <section class="section reverse reveal">
+    <div class="media">
+      <img src="image12.webp" alt="Woman using Crossbeats Elite during a video call on a tablet" loading="lazy">
+    </div>
+    <div class="copy">
+      <span class="step">12 · Compatibility</span>
+      <h2>Play Nice With Your Devices</h2>
+      <p class="subline">Works with Android, Apple, and Windows.</p>
+      <p class="body">Crossbeats Elite connects to the devices you already use, so you can stream music, join video calls, and switch between platforms without friction.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>Crossbeats Elite · Hybrid ANC Wireless Headphones</p>
+</footer>
+
+<script>
+  // Smooth scroll-in reveal for each section
+  const items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    items.forEach((el) => io.observe(el));
+  } else {
+    items.forEach((el) => el.classList.add('visible'));
+  }
+</script>
+</body>
+</html>
+```
