@@ -1,230 +1,578 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Meet Roar Elite — sound that moves with you. Explore the design and gaming features.">
-  <title>Roar Elite | Sound That Moves With You</title>
-  <style>
-    :root {
-      --navy: #071a35;
-      --blue: #123f78;
-      --cyan: #75d8e8;
-      --white: #f7f9fc;
-      --muted: #aabbd0;
-      --line: rgba(255,255,255,.13);
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      color: var(--white);
-      background: #061326;
-      font-family: Arial, Helvetica, sans-serif;
-      line-height: 1.6;
-    }
-    a { color: inherit; text-decoration: none; }
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 24px;
-      padding: 17px 7%;
-      background: rgba(5, 18, 37, .92);
-      border-bottom: 1px solid var(--line);
-      backdrop-filter: blur(12px);
-    }
-    .brand { font-size: 1.15rem; font-weight: 800; letter-spacing: .13em; }
-    .brand span { color: var(--cyan); }
-    nav { display: flex; gap: 25px; color: var(--muted); font-size: .9rem; }
-    nav a:hover { color: var(--cyan); }
-    .hero {
-      min-height: 590px;
-      display: grid;
-      place-items: center;
-      text-align: center;
-      padding: 90px 7%;
-      background:
-        radial-gradient(circle at 50% 42%, rgba(31, 102, 174, .45), transparent 42%),
-        linear-gradient(135deg, #0a2345, #071326 70%);
-    }
-    .eyebrow {
-      color: var(--cyan);
-      text-transform: uppercase;
-      letter-spacing: .22em;
-      font-size: .75rem;
-      font-weight: 700;
-    }
-    h1 { margin: 14px 0 10px; font-size: clamp(3rem, 8vw, 6.5rem); line-height: .98; }
-    .hero p { max-width: 620px; margin: 18px auto 0; color: #c4d2e2; font-size: 1.12rem; }
-    .hero .tagline { color: var(--cyan); font-weight: 700; letter-spacing: .08em; }
-    .cta {
-      display: inline-block;
-      margin-top: 30px;
-      padding: 12px 23px;
-      border: 1px solid var(--cyan);
-      border-radius: 3px;
-      color: var(--cyan);
-      font-size: .88rem;
-      font-weight: 700;
-      letter-spacing: .06em;
-      transition: .2s ease;
-    }
-    .cta:hover { background: var(--cyan); color: var(--navy); }
-    .intro {
-      max-width: 850px;
-      margin: auto;
-      padding: 72px 7% 38px;
-      text-align: center;
-    }
-    .intro h2, .section-heading h2 { margin: 8px 0; font-size: clamp(2rem, 4vw, 3.2rem); }
-    .intro p, .section-heading p { color: var(--muted); }
-    .gallery {
-      max-width: 1220px;
-      margin: 0 auto;
-      padding: 20px 7% 90px;
-      display: grid;
-      gap: 26px;
-    }
-    .creative {
-      overflow: hidden;
-      display: grid;
-      grid-template-columns: 1.15fr .85fr;
-      align-items: center;
-      background: linear-gradient(125deg, #102d53, #0b1d36);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-    }
-    .creative:nth-child(even) { grid-template-columns: .85fr 1.15fr; }
-    .creative:nth-child(even) .creative-image { order: 2; }
-    .creative-image { min-width: 0; background: #123f78; }
-    .creative-image img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      min-height: 280px;
-      object-fit: contain;
-    }
-    .creative-copy { padding: 38px clamp(24px, 5vw, 62px); }
-    .number { color: var(--cyan); font-size: .75rem; font-weight: 700; letter-spacing: .18em; }
-    .creative-copy h3 { margin: 10px 0 12px; font-size: clamp(1.6rem, 3vw, 2.5rem); line-height: 1.15; }
-    .creative-copy p { margin: 0; color: #c0cede; }
-    .feature-list { margin: 18px 0 0; padding-left: 19px; color: #d8e4f1; }
-    .feature-list li { margin: 6px 0; }
-    .gaming { border-color: rgba(117,216,232,.4); }
-    .footer {
-      padding: 28px 7%;
-      text-align: center;
-      border-top: 1px solid var(--line);
-      color: #8296ae;
-      font-size: .85rem;
-    }
-    @media (max-width: 760px) {
-      .site-header { padding: 15px 5%; }
-      nav { gap: 13px; font-size: .78rem; }
-      .creative, .creative:nth-child(even) { grid-template-columns: 1fr; }
-      .creative:nth-child(even) .creative-image { order: 0; }
-      .creative-image img { min-height: 0; }
-      .creative-copy { padding: 28px 24px 32px; }
-      .hero { min-height: 480px; }
-    }
-    @media (max-width: 420px) {
-      nav a:nth-child(2) { display: none; }
-    }
-  </style>
-</head>
-<body>
-  <header class="site-header">
-    <a class="brand" href="#home">ROAR <span>ELITE</span></a>
-    <nav aria-label="Main navigation">
-      <a href="#home">Home</a>
-      <a href="#creatives">Explore</a>
-      <a href="#gaming">Gaming</a>
-    </nav>
-  </header>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Roar Elite | Hybrid ANC Headphones</title>
+<meta content="Crossbeats Elite Hybrid ANC wireless headphones: immersive spatial audio, up to 60H playback, 40ms low latency gaming mode, foldable comfort, and dual device pairing." name="description"/>
+<style>
+  :root {
+    --bg: #0b0f1a;
+    --card: rgba(255,255,255,0.04);
+    --line: rgba(232,180,160,0.22);
+    --text: #f5f5f7;
+    --muted: #b7bccb;
+    --accent: #e8b4a0;
+    --accent-2: #f3d2c4;
+    --radius: 20px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: radial-gradient(1200px 600px at 80% -10%, #1b2440 0%, var(--bg) 60%) fixed, var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { display: block; max-width: 100%; height: auto; }
 
-  <main>
-    <section class="hero" id="home">
-      <div>
-        <div class="eyebrow">Introducing the new</div>
-        <h1>ROAR <span style="color:var(--cyan)">ELITE</span></h1>
-        <p class="tagline">SOUND THAT MOVES WITH YOU.</p>
-        <p>Make every moment yours. Discover Roar Elite — headphones designed to bring your sound, style and entertainment together.</p>
-        <a class="cta" href="#creatives">EXPLORE ROAR ELITE</a>
-      </div>
-    </section>
+  /* Top navigation */
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    backdrop-filter: blur(12px);
+    background: rgba(11,15,26,0.7);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-inner {
+    max-width: 1200px; margin: 0 auto; padding: 14px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .brand { font-weight: 700; letter-spacing: 0.3px; color: var(--accent-2); text-decoration: none; }
+  .nav-links { display: flex; gap: 18px; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none; font-size: 14px;
+    transition: color .25s ease;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  @media (max-width: 640px) { .nav-links { display: none; } }
 
-    <section class="intro" id="creatives">
-      <div class="eyebrow">Meet your new sound companion</div>
-      <h2>Made to move with you.</h2>
-      <p>From its distinctive over-ear look to a gaming-focused listening experience, take a closer look at Roar Elite.</p>
-    </section>
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
 
-    <section class="gallery" aria-label="Roar Elite creative gallery">
-      <!-- Slide 1: Front 1. Keep the image in the assets folder with this filename. -->
-      <article class="creative">
-        <div class="creative-image">
-          <img src="assets/front-1.jpg" alt="Roar Elite headphones — launch artwork">
-        </div>
-        <div class="creative-copy">
-          <div class="number">01 / INTRODUCING ROAR ELITE</div>
-          <h3>Sound that moves with you.</h3>
-          <p>Meet Roar Elite. Bring your soundtrack along and make every moment feel like yours.</p>
-        </div>
-      </article>
+  /* USP hero (image only, no text) */
+  .usp-hero { padding: 40px 0 20px; }
+  .usp-hero img {
+    width: 100%; border-radius: var(--radius);
+    border: 1px solid var(--line);
+    box-shadow: 0 30px 80px rgba(0,0,0,0.45);
+  }
 
-      <!-- Slide 2: Design. -->
-      <article class="creative">
-        <div class="creative-image">
-          <img src="assets/design.jpg" alt="Roar Elite headphones shown from multiple angles">
-        </div>
-        <div class="creative-copy">
-          <div class="number">02 / THE DESIGN</div>
-          <h3>A look that stands out.</h3>
-          <p>Explore the Roar Elite over-ear design from every angle, with close-up views of the details that shape its distinctive look.</p>
-        </div>
-      </article>
+  /* Feature sections (alternating sides) */
+  .section {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 56px;
+    align-items: center;
+    padding: 80px 0;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .section.reverse .media { order: 2; }
+  .section.reverse .copy { order: 1; }
 
-      <!-- Slide 3: Design 2. -->
-      <article class="creative">
-        <div class="creative-image">
-          <img src="assets/design-2.jpg" alt="Roar Elite headphones hero product artwork">
-        </div>
-        <div class="creative-copy">
-          <div class="number">03 / YOUR EVERYDAY SOUND</div>
-          <h3>Your sound. Your style. Your vibe.</h3>
-          <p>Whether you're settling into your favourite playlist or taking a moment for yourself, let Roar Elite be part of your everyday soundtrack.</p>
-        </div>
-      </article>
+  .media {
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--card);
+    border: 1px solid var(--line);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.4);
+  }
+  .media img { width: 100%; height: auto; transition: transform .6s ease; }
+  .media:hover img { transform: scale(1.02); }
 
-      <!-- Slide 4: Gaming. -->
-      <article class="creative gaming" id="gaming">
-        <div class="creative-image">
-          <img src="assets/gaming.jpg" alt="Roar Elite ultra-low-latency gaming creative">
-        </div>
-        <div class="creative-copy">
-          <div class="number">04 / BUILT FOR GAMING MOMENTS</div>
-          <h3>Ultra-low latency. Stay in sync.</h3>
-          <p>Get into the game with a listening experience focused on keeping audio and action together.</p>
-          <ul class="feature-list">
-            <li>Zero-lag sync</li>
-            <li>Competitive edge</li>
-            <li>Stable wireless tech</li>
-            <li>Punchy bass without delay</li>
-          </ul>
-        </div>
-      </article>
-    </section>
-  </main>
+  .step {
+    display: inline-block;
+    font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 14px;
+  }
+  .copy h2 {
+    font-size: clamp(26px, 3vw, 36px);
+    line-height: 1.2; font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .subline { font-size: 17px; color: var(--accent-2); margin-bottom: 18px; }
+  .copy p.body { color: var(--muted); font-size: 16px; margin-bottom: 20px; }
+  .copy ul { list-style: none; display: grid; gap: 10px; margin-bottom: 8px; }
+  .copy li {
+    position: relative; padding-left: 26px; color: var(--text); font-size: 15px;
+  }
+  .copy li::before {
+    content: ""; position: absolute; left: 0; top: 10px;
+    width: 10px; height: 2px; background: var(--accent);
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .chip {
+    font-size: 13px; padding: 6px 12px; border-radius: 999px;
+    border: 1px solid var(--line); color: var(--accent-2);
+    background: rgba(232,180,160,0.06);
+  }
 
-  <footer class="footer">
-    © <span id="year"></span> Roar Elite. All rights reserved.
-  </footer>
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
+  /* Reveal animation */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  footer {
+    text-align: center; color: var(--muted); font-size: 13px;
+    padding: 40px 24px 60px; border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .section, .section.reverse { grid-template-columns: 1fr; gap: 28px; padding: 56px 0; }
+    .section.reverse .media, .section.reverse .copy { order: initial; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { transition: none; opacity: 1; transform: none; }
+  }
+</style>
+<style>
+  :root {
+    --gold-1: #f5d9a0;
+    --gold-2: #c9a06a;
+    --text-dim: #b8a994;
+  }
+  * { box-sizing: border-box; }
+  .front-page {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle at 50% 25%, #2a1d12, #0a0a0a 70%);
+    color: #fff;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    overflow: hidden;
+    position: relative;
+    isolation: isolate;
+  }
+
+  /* ---------- Nav ---------- */
+  .front-page nav {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    padding: 22px 16px;
+    flex-wrap: wrap;
+  }
+  .front-page nav a {
+    color: #9d9283;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    padding-bottom: 6px;
+    border-bottom: 1px solid transparent;
+    transition: color .2s;
+  }
+  .front-page nav a:hover { color: #fff; }
+  .front-page nav a.active { color: #fff; border-color: var(--gold-1); }
+
+  /* ---------- Background style 1: soft aurora glow ---------- */
+  .aurora {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: .35;
+  }
+  .b1 { width: 460px; height: 460px; background: #c9893a; top: 8%;  left: 12%;  animation: drift1 16s ease-in-out infinite alternate; }
+  .b2 { width: 400px; height: 400px; background: #8a5a2b; top: 38%; right: 8%;  animation: drift2 20s ease-in-out infinite alternate; }
+  .b3 { width: 340px; height: 340px; background: #e8c27a; bottom: 5%; left: 40%; opacity: .2; animation: drift3 18s ease-in-out infinite alternate; }
+  @keyframes drift1 { to { transform: translate(140px, 90px) scale(1.2); } }
+  @keyframes drift2 { to { transform: translate(-160px, -70px) scale(.85); } }
+  @keyframes drift3 { to { transform: translate(-120px, -90px) scale(1.25); } }
+
+  /* ---------- Background style 2: flowing sound waves ---------- */
+  .waves {
+    position: absolute;
+    left: 0; right: 0;
+    top: 50%;
+    height: 220px;
+    margin-top: -110px;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent);
+  }
+  .waves svg {
+    position: absolute;
+    top: 0; left: 0;
+    width: 200%;
+    height: 100%;
+    fill: none;
+  }
+  .waves path { stroke-linecap: round; }
+  .w1 { animation: flow 12s linear infinite; }
+  .w2 { animation: flow 18s linear infinite reverse; opacity: .7; }
+  .w3 { animation: flow 26s linear infinite; opacity: .45; }
+  @keyframes flow { to { transform: translateX(-50%); } }
+
+  /* ---------- Background style 3: equalizer bars ---------- */
+  .eq {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 150px;
+    z-index: 1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 6px;
+    padding: 0 20px;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(0deg, #000 20%, transparent);
+            mask-image: linear-gradient(0deg, #000 20%, transparent);
+  }
+  .eq i {
+    flex: 1;
+    max-width: 14px;
+    height: 100%;
+    border-radius: 6px 6px 0 0;
+    background: linear-gradient(180deg, var(--gold-1), rgba(201, 160, 106, .05));
+    transform-origin: bottom;
+    transform: scaleY(.1);
+    animation: bounce 1.2s ease-in-out infinite;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: scaleY(.08); }
+    50%      { transform: scaleY(var(--h, .8)); }
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    z-index: 4;
+    min-height: calc(100vh - 70px);
+    min-height: calc(100svh - 70px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 16px 80px;
+  }
+  .badge {
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 13px;
+    letter-spacing: .3em;
+    color: #b3a48e;
+    margin-bottom: 18px;
+    text-transform: uppercase;
+  }
+  .front-page h1 {
+    margin: 0;
+    font-size: clamp(48px, 9vw, 130px);
+    font-weight: 200;
+    letter-spacing: .1em;
+    white-space: nowrap;
+    line-height: 1.05;
+    background: linear-gradient(90deg, #c9b79c, #fff3dc 50%, #c9a870);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 60px rgba(245, 217, 160, .15);
+  }
+  .front-page h1 span { font-weight: 300; }
+  .tagline {
+    margin: 14px 0 34px;
+    font-size: clamp(18px, 2.4vw, 26px);
+    letter-spacing: .12em;
+    color: var(--text-dim);
+  }
+  .actions { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 17px 30px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+    transition: transform .2s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.primary {
+    color: #1a1209;
+    background: linear-gradient(135deg, #f0d6a4, var(--gold-2));
+    box-shadow: 0 10px 40px rgba(240, 214, 164, .25);
+  }
+  .btn.ghost {
+    color: #eee;
+    background: rgba(255, 255, 255, .05);
+    border: 1px solid rgba(255, 255, 255, .12);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .blob, .waves svg, .eq i { animation: none; }
+  }
+</style><style>
+body { overflow-x: hidden; }
+.front-page { min-height: 100vh; min-height: 100svh; }
+.front-page nav { line-height: 1.6; }
+.front-page .badge { line-height: 1.6; }
+.front-page .btn { line-height: 1.6; }
+.front-page .tagline { line-height: 1.6; }
+.front-page + main { padding-top: 28px; }
+section[id], #features { scroll-margin-top: 24px; }
+a:focus-visible { outline: 2px solid #f5d9a0; outline-offset: 6px; }
+.image-placeholder { padding: 48px 28px; text-align: center; color: var(--muted); background: linear-gradient(135deg,rgba(232,180,160,.07),rgba(255,255,255,.02)); }
+.image-placeholder svg { width: 62px; height: 62px; margin: 0 auto 16px; color: var(--accent); }
+.image-placeholder strong { display: block; color: var(--text); font-size: 17px; margin-bottom: 8px; }
+.image-placeholder small { display: block; margin-top: 14px; opacity: .7; }
+@media(max-width: 540px) {
+ .front-page nav { gap: 22px; padding: 20px 12px; }
+ .front-page nav a { font-size: 13px; }
+ .front-page h1 { font-size: clamp(32px, 9.5vw, 56px); letter-spacing: .06em; }
+ .front-page .badge { font-size: 11px; }
+ .front-page .tagline { font-size: 17px; letter-spacing: .08em; }
+ .front-page .btn { padding: 14px 22px; font-size: 14px; }
+}
+</style></head>
+<body><div class="front-page" id="top">
+<nav aria-label="Main navigation">
+<a href="#features">Features</a>
+<a href="#battery">Battery</a>
+<a href="#gaming">Gaming</a>
+<a href="#connectivity">Connectivity</a>
+</nav>
+<!-- Style 1: aurora glow -->
+<div aria-hidden="true" class="aurora">
+<div class="blob b1"></div>
+<div class="blob b2"></div>
+<div class="blob b3"></div>
+</div>
+<!-- Style 2: flowing sound waves -->
+<div aria-hidden="true" class="waves">
+<svg class="w1" preserveaspectratio="none" viewbox="0 0 1600 220">
+<path d="M0 110 Q100 30 200 110 T400 110 T600 110 T800 110 T1000 110 T1200 110 T1400 110 T1600 110" stroke="#f5d9a0" stroke-width="2"></path>
+</svg>
+<svg class="w2" preserveaspectratio="none" viewbox="0 0 1600 220">
+<path d="M0 110 Q100 -10 200 110 T400 110 T600 110 T800 110 T1000 110 T1200 110 T1400 110 T1600 110" stroke="#c9a06a" stroke-width="1.5"></path>
+</svg>
+<svg class="w3" preserveaspectratio="none" viewbox="0 0 1600 220">
+<path d="M0 110 Q100 70 200 110 T400 110 T600 110 T800 110 T1000 110 T1200 110 T1400 110 T1600 110" stroke="#fff3dc" stroke-width="1"></path>
+</svg>
+</div>
+<!-- Style 3: equalizer bars (filled by script below) -->
+<div aria-hidden="true" class="eq" id="eq"></div>
+<section class="hero">
+<div class="badge">Hybrid ANC Headphone</div>
+<h1>ROAR <span>ELITE</span></h1>
+<p class="tagline">No Tangles, No Distractions—Just Elite Sound For Your Daily Soundtrack.</p>
+<div class="actions">
+<a class="btn primary" href="#features">Discover Roar Elite →</a>
+<a class="btn ghost" href="#specifications">▦ Key specifications</a>
+</div>
+</section>
+<script>
+    // Create equalizer bars with random heights and delays
+    var eq = document.getElementById('eq');
+    for (var i = 0; i < 48; i++) {
+      var bar = document.createElement('i');
+      bar.style.setProperty('--h', (0.35 + Math.random() * 0.65).toFixed(2));
+      bar.style.animationDelay = (-Math.random() * 1.2).toFixed(2) + 's';
+      bar.style.animationDuration = (0.8 + Math.random() * 0.8).toFixed(2) + 's';
+      eq.appendChild(bar);
+    }
   </script>
+</div>
+
+<main class="container" id="details">
+<!-- USP tiles (image only) -->
+<section aria-label="Key features" class="usp-hero reveal" id="specifications">
+<img alt="Crossbeats Elite key features: Hybrid ANC, Spatial Audio, 40mm Hyper Bass, Up to 60H, 40ms Low Latency, Foldable and Comfy, In-Ear Detection, IPX5 Water Resistant, Bluetooth 6.0" src="usptile.png"/>
+</section>
+<div id="features"></div>
+<!-- 1. Intro banner -->
+<section class="section reveal">
+<div class="media">
+<img alt="Crossbeats Elite banner showing the headphones and a smiling woman, with standby, Hybrid ANC, and Spatial Audio highlights" loading="lazy" src="image1.png"/>
+</div>
+<div class="copy">
+<span class="step">01 · Introduction</span>
+<h2>Crossbeats Elite</h2>
+<p class="subline">Immersive Sound. All Day Comfort. Zero Limits.</p>
+<p class="body">Meet the next generation of wireless headphones, designed for marathon days, crystal-clear calls, and immersive sound.</p>
+<div class="chips"><span class="chip">Standby 300+ Hours</span><span class="chip">Hybrid ANC</span><span class="chip">Spatial Audio</span><span class="chip">Low Latency</span></div>
+</div>
+</section>
+<!-- 2. Hybrid ANC -->
+<section class="section reverse reveal">
+<div class="media">
+<img alt="Hybrid ANC banner with a woman wearing Crossbeats Elite headphones" loading="lazy" src="image2.png"/>
+</div>
+<div class="copy">
+<span class="step">02 · Noise Control</span>
+<h2>Silence the Noise. Feel the Music.</h2>
+<p class="body">Hybrid active noise cancellation reduces the hum of commutes, cafés, and offices, so you hear more of what you're listening to.</p>
+<div class="chips"><span class="chip">Hybrid ANC</span><span class="chip">Immersive Sound</span><span class="chip">Up to 60H Playtime</span></div>
+</div>
+</section>
+<!-- 3. Spatial Audio -->
+<section class="section reveal">
+<div class="media">
+<img alt="Man wearing Crossbeats Elite with spatial audio sound rings around him" loading="lazy" src="image3.webp"/>
+</div>
+<div class="copy">
+<span class="step">03 · Sound</span>
+<h2>Spatial Audio That Surrounds You</h2>
+<p class="body">Spatial audio with head tracking places sound around you in three dimensions, creating the feel of a live room for music, films, and games.</p>
+<ul>
+<li>Head tracking for a stable, immersive sound field</li>
+<li>Three-dimensional soundstage for music, movies, and gaming</li>
+<li>Natural left, right, above, and behind positioning</li>
+</ul>
+</div>
+</section>
+<!-- 4. Battery -->
+<section class="section reverse reveal" id="battery">
+<div class="media">
+<img alt="Up to 60 hours playback time with 650mAh battery and Type-C fast charging" loading="lazy" src="image4.png"/>
+</div>
+<div class="copy">
+<span class="step">04 · Battery</span>
+<h2>Up to 60 Hours of Playback</h2>
+<p class="subline">Days of listening, with less charging.</p>
+<p class="body">The 650mAh battery delivers up to 60 hours of playtime, so you can skip the daily charge. Type-C fast charging gets you back in action quickly when you need it.</p>
+<div class="chips"><span class="chip">650mAh Battery</span><span class="chip">Up to 60H Playtime</span><span class="chip">Type-C Fast Charging</span></div>
+</div>
+</section>
+<!-- 5. Gaming / Latency -->
+<section class="section reveal" id="gaming">
+<div class="media">
+<img alt="40 millisecond low latency and lag-free gaming mode" loading="lazy" src="image5.png"/>
+</div>
+<div class="copy">
+<span class="step">05 · Gaming</span>
+<h2>Zero Audio Lag. Hear Every Move.</h2>
+<p class="subline">40ms latency and lag-free Gaming Mode.</p>
+<p class="body">Low latency keeps audio in sync with on-screen action, so footsteps and cues arrive as they happen. Gaming Mode is built for competitive play and fast-paced titles.</p>
+<div class="chips"><span class="chip">40ms</span><span class="chip">Gaming Mode</span><span class="chip">Lag-Free</span></div>
+</div>
+</section>
+<!-- 6. 40mm Driver -->
+<section class="section reverse reveal">
+<div class="media">
+<img alt="40mm hyper bass driver exploded view of Crossbeats Elite" loading="lazy" src="image6.png"/>
+</div>
+<div class="copy">
+<span class="step">06 · Audio Engineering</span>
+<h2>40mm Hyper Bass Driver</h2>
+<p class="body">Precision-engineered 40mm dynamic drivers move more air at low frequencies, delivering deep, powerful bass with clear mids and highs.</p>
+</div>
+</section>
+<!-- 7. Foldable & Comfort -->
+<section class="section reveal">
+<div class="media">
+<img alt="Woman folding Crossbeats Elite headphones into a bag" loading="lazy" src="image7.webp"/>
+</div>
+<div class="copy">
+<span class="step">07 · Design &amp; Comfort</span>
+<h2>Foldable &amp; Super Comfortable</h2>
+<p class="subline">Light enough for all-day wear, compact enough for any bag.</p>
+<p class="body">The foldable design folds flat for easy carrying. Soft cushions keep you comfortable through long listening sessions, and zinc alloy hinges provide everyday durability.</p>
+<div class="chips"><span class="chip">Foldable Design</span><span class="chip">Soft Cushions</span><span class="chip">Zinc Alloy Hinges</span></div>
+</div>
+</section>
+<!-- 8. Smart sensors -->
+<section class="section reverse reveal">
+<div class="media">
+<img alt="Man wearing Crossbeats Elite with smart sensor and in-ear detection callouts" loading="lazy" src="image8.webp"/>
+</div>
+<div class="copy">
+<span class="step">08 · Smart Features</span>
+<h2>Smart Sensors That Know When You're Wearing Them</h2>
+<p class="body">Built-in sensors detect when the headphones are on your head. Music pauses when you take them off and resumes when you put them back on, and the headphones save battery when not in use.</p>
+<div class="chips"><span class="chip">Auto Play/Pause</span><span class="chip">Optical Sensor</span><span class="chip">Battery Saver</span><span class="chip">Hands-Free</span></div>
+</div>
+</section>
+<!-- 9. IPX5 -->
+<section class="section reveal">
+<div class="media">
+<img alt="Woman wearing Crossbeats Elite at the gym, IPX5 water resistant" loading="lazy" src="image9.webp"/>
+</div>
+<div class="copy">
+<span class="step">09 · Durability</span>
+<h2>Water Resistant IPX5</h2>
+<p class="body">IPX5 protection resists water jets from any direction, so Crossbeats Elite handles sweat, light rain, and splashes at the gym, outdoors, or on your commute.</p>
+</div>
+</section>
+<!-- 10. One headphone, two devices -->
+<section class="section reverse reveal" id="connectivity">
+<div class="media">
+<img alt="Man using Crossbeats Elite with a phone and a laptop" loading="lazy" src="image10.webp"/>
+</div>
+<div class="copy">
+<span class="step">10 · Connectivity</span>
+<h2>One Headphone. Two Devices.</h2>
+<p class="subline">Stay connected, stay productive.</p>
+<p class="body">Bluetooth 6.0 and dual pairing let you connect a phone and a laptop at the same time. Take calls on your phone, then switch to your laptop for work or meetings without re-pairing.</p>
+<div class="chips"><span class="chip">Bluetooth 6.0</span><span class="chip">Dual Pairing</span><span class="chip">Instant Audio Switch</span></div>
+</div>
+</section>
+<!-- 11. Cross-platform -->
+<section class="section reveal">
+<div class="media">
+<img alt="Woman using Crossbeats Elite during a video call on a tablet" loading="lazy" src="image11.webp"/>
+</div>
+<div class="copy">
+<span class="step">11 · Compatibility</span>
+<h2>Play Nice With Your Devices</h2>
+<p class="subline">Works with Android, Apple, and Windows.</p>
+<p class="body">Crossbeats Elite connects to the devices you already use, so you can stream music, join video calls, and switch between platforms without friction.</p>
+</div>
+</section>
+</main>
+<footer>
+<p>Crossbeats Elite · Hybrid ANC Wireless Headphones</p>
+</footer>
+<script>
+  // Scroll-in reveal for each section
+  const items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    items.forEach((el) => io.observe(el));
+  } else {
+    items.forEach((el) => el.classList.add('visible'));
+  }
+</script>
+<script>
+(function () {
+  document.querySelectorAll('main img').forEach(function (img) {
+    function showPlaceholder() {
+      if (img.dataset.fallback) return;
+      img.dataset.fallback = 'true';
+      var box = document.createElement('div');
+      box.className = 'image-placeholder';
+      box.innerHTML = '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M12 36V29a20 20 0 0 1 40 0v7M12 34H8v18h12V34h-8ZM52 34h4v18H44V34h8Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>';
+      var title = document.createElement('strong');
+      title.textContent = img.closest('.section') ? img.closest('.section').querySelector('h2').textContent : 'Key specifications';
+      var text = document.createElement('p');
+      text.textContent = img.closest('.usp-hero') ? 'Hybrid ANC · Spatial Audio · 40mm Hyper Bass · Up to 60H · 40ms Low Latency · Foldable Design · In-Ear Detection · IPX5 · Bluetooth 6.0' : 'Original product image not included in the uploaded files.';
+      var note = document.createElement('small');
+      note.textContent = 'Image file: ' + img.getAttribute('src');
+      box.append(title, text, note);
+      img.hidden = true;
+      img.style.display = 'none';
+      img.insertAdjacentElement('afterend', box);
+    }
+    img.addEventListener('error', showPlaceholder);
+    if (img.complete && !img.naturalWidth) showPlaceholder();
+  });
+})();
+</script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6b395a7e8fdf470',t:'MTc5NzQ4NTkzNw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6b395a7e8fdf470',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
